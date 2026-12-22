@@ -234,4 +234,33 @@ jobs:
           AACkgVwEAABhcHAvc3JjL21haW4vamF2YS9jb20vbXkvcHVsdC9NYWluQWN0aXZpdHkuamF2YVVU
           BQAD3Vgqa3V4CwABBAAAAAAEAAAAAFBLAQIeAxQAAAAIAA9Yll1m1vbUTgUAAAoMAAAnABgAAAAA
           AAEAAACkge8QAABhcHAvc3JjL21haW4vamF2YS9jb20vbXkvcHVsdC9MaW5rLmphdmFVVAUAA01Y
-          Kmt1eAsAAQ
+          Kmt1eAsAAQQAAAAABAAAAABQSwECHgMUAAAACABbWJZdVoyNwmoIAAB6FgAAMAAYAAAAAAABAAAA
+          pIGeFgAAYXBwL3NyYy9tYWluL2phdmEvY29tL215L3B1bHQvVGFibGV0U2VydmljZS5qYXZhVVQF
+          AAPdWCprdXgLAAEEAAAAAAQAAAAAUEsBAh4DFAAAAAgAW1iWXXGLkStSBQAAVA0AAC0AGAAAAAAA
+          AQAAAKSBch8AAGFwcC9zcmMvbWFpbi9qYXZhL2NvbS9teS9wdWx0L0NhbWVyYUdyYWIuamF2YVVU
+          BQAD3Vgqa3V4CwABBAAAAAAEAAAAAFBLAQIeAxQAAAAIADRYll1/NX8V3gQAAJoKAAAvABgAAAAA
+          AAEAAACkgSslAABhcHAvc3JjL21haW4vamF2YS9jb20vbXkvcHVsdC9Ub3VjaFNlcnZpY2UuamF2
+          YVVUBQADk1gqa3V4CwABBAAAAAAEAAAAAFBLAQIeAwoAAAAAAA9Yll0AAAAAAAAAAAAAAAARABgA
+          AAAAAAAAEADtQXIqAABhcHAvc3JjL21haW4vcmVzL1VUBQADTVgqa3V4CwABBAAAAAAEAAAAAFBL
+          AQIeAwoAAAAAAA9Yll0AAAAAAAAAAAAAAAAVABgAAAAAAAAAEADtQb0qAABhcHAvc3JjL21haW4v
+          cmVzL3htbC9VVAUAA01YKmt1eAsAAQQAAAAABAAAAABQSwECHgMUAAAACAA0WJZdi2qUDoYAAADN
+          AAAAHgAYAAAAAAABAAAApIEMKwAAYXBwL3NyYy9tYWluL3Jlcy94bWwvdG91Y2gueG1sVVQFAAOT
+          WCprdXgLAAEEAAAAAAQAAAAAUEsBAh4DFAAAAAgAW1iWXWt7yD7vAQAAUwYAACAAGAAAAAAAAQAA
+          AKSB6isAAGFwcC9zcmMvbWFpbi9BbmRyb2lkTWFuaWZlc3QueG1sVVQFAAPdWCprdXgLAAEEAAAA
+          AAQAAAAAUEsBAh4DFAAAAAgAD1iWXaOQQUNtAAAAsQAAAA8AGAAAAAAAAQAAAKSBMy4AAHNldHRp
+          bmdzLmdyYWRsZVVUBQADTVgqa3V4CwABBAAAAAAEAAAAAFBLBQYAAAAAEwATABsHAADpLgAAAAA=
+          END
+          unzip -q p.zip -d src
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - run: gradle -p src assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pult-dlya-telefona
+          path: src/app/build/outputs/apk/pult/debug/app-pult-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planshet-dlya-planshet
+          path: src/app/build/outputs/apk/planshet/debug/app-planshet-debug.apk
